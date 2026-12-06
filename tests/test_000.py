@@ -3,13 +3,15 @@ from __future__ import annotations
 __all__: list[str] = ["TestRun"]
 
 
-import io
 import os
 import tempfile
 import unittest
-from typing import Self
+from typing import TYPE_CHECKING, Self
 
 from jacobus import run
+
+if TYPE_CHECKING:
+    import io
 
 
 class TestRun(unittest.TestCase):
@@ -35,24 +37,27 @@ class TestRun(unittest.TestCase):
             )
 
     def test_run_multiple_files_and_glob(self: Self, /) -> None:
+        tmpdir: str
+        with tempfile.TemporaryDirectory() as tmpdir:
+            self._test_run_multiple_files_and_glob(tmpdir)
+
+    def _test_run_multiple_files_and_glob(self: Self, tmpdir: str, /) -> None:
         a: str
         b: str
         f: io.TextIOWrapper
         path: str
-        tmpdir: str
-        with tempfile.TemporaryDirectory() as tmpdir:
-            a = os.path.join(tmpdir, "a.txt")
-            b = os.path.join(tmpdir, "b.txt")
+        a = os.path.join(tmpdir, "a.txt")
+        b = os.path.join(tmpdir, "b.txt")
 
-            for path in (a, b):
-                with open(path, "w") as f:
-                    f.write("    x\n")
+        for path in (a, b):
+            with open(path, "w") as f:
+                f.write("    x\n")
 
-            run(os.path.join(tmpdir, "*.txt"), indent=4)
+        run(os.path.join(tmpdir, "*.txt"), indent=4)
 
-            for path in (a, b):
-                with open(path) as f:
-                    self.assertEqual(f.readlines(), ["    x\n"])
+        for path in (a, b):
+            with open(path) as f:
+                self.assertEqual(f.readlines(), ["    x\n"])
 
     def test_run_deduplicates_matches(self: Self, /) -> None:
         f: io.TextIOWrapper

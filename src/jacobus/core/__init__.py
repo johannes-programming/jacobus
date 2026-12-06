@@ -4,18 +4,24 @@ __all__: list[str] = ["main", "parse_args", "run"]
 
 import argparse
 import glob
-import io
 import logging
 import os
-from collections import abc
 from importlib import metadata
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    import io
+    from collections import abc
 
 
 def gcd(a: int, b: int, /) -> int:
-    while b:
-        a, b = b, a % b
-    return a
+    m: int
+    n: int
+    m = a
+    n = b
+    while n:
+        m, n = n, m % n
+    return m
 
 
 def go_empty(*lines: str, empty: int | None) -> list[str]:
@@ -195,7 +201,7 @@ def run(
             if absfile in absfiles:
                 absfiles.remove(absfile)
     for absfile in absfiles:
-        with open(file=absfile, mode="r") as stream:
+        with open(file=absfile) as stream:
             lines = stream.readlines()
         lines = go_rstrip(*lines)
         lines = go_indent(*lines, indent=indent)

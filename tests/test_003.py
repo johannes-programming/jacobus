@@ -3,13 +3,15 @@ from __future__ import annotations
 __all__: list[str] = ["TestJacobusMain"]
 
 
-import io
 import os
 import tempfile
 import unittest
-from typing import Self
+from typing import TYPE_CHECKING, Self
 
 from jacobus import main
+
+if TYPE_CHECKING:
+    import io
 
 
 class TestJacobusMain(unittest.TestCase):
@@ -20,7 +22,7 @@ class TestJacobusMain(unittest.TestCase):
 
     def read(self: Self, /, path: str) -> str:
         f: io.TextIOWrapper
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             return f.read()
 
     def test_empty_file_stays_empty(self: Self, /) -> None:

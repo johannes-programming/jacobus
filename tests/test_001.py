@@ -15,7 +15,7 @@ class TestJacobusMain(unittest.TestCase):
         # Should run without crashing
         main([])
 
-    def test_main_help(self: Self) -> None:
+    def test_main_help(self: Self, /) -> None:
         code: int
         try:
             code = main(["--help"])

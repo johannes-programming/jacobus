@@ -24,7 +24,7 @@ class TestJacobus(unittest.TestCase):
         self.maxDiff = None
 
     def _write_text_file(
-        self: Self, base: pathlib.Path, name: str, content: str
+        self: Self, /, base: pathlib.Path, name: str, content: str
     ) -> pathlib.Path:
         """Write text content to a file in base directory. Return the path."""
         p: pathlib.Path
@@ -33,7 +33,7 @@ class TestJacobus(unittest.TestCase):
         p.write_text(content, encoding="utf-8")
         return p
 
-    def _read_lines(self: Self, path: pathlib.Path) -> list[str]:
+    def _read_lines(self: Self, /, path: pathlib.Path) -> list[str]:
         """Read file and return lines with keepends=True."""
         text: str
         text = path.read_text(encoding="utf-8")

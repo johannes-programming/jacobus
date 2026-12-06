@@ -51,7 +51,7 @@ class JacobusRunTests(unittest.TestCase):
                 "    alpha\n        beta\nplain\n",
             )
 
-    def test_unmatched_glob_does_not_touch_files(self: Self) -> None:
+    def test_unmatched_glob_does_not_touch_files(self: Self, /) -> None:
         original: str
         root: Path
         target: Path
