@@ -9,6 +9,8 @@ import os
 from importlib import metadata
 from typing import TYPE_CHECKING, Any
 
+from open_arg import open_arg
+
 if TYPE_CHECKING:
     import io
     from collections import abc
@@ -113,7 +115,7 @@ def main(args: abc.Iterable[str] | None = None) -> int:
         if isinstance(exit.code, int):
             return int(exit.code)
         else:
-            return int(bool(exit.code))
+            return int(exit.code is not None)
     except BaseException as exc:
         logging.exception(exc)
         return 1
@@ -201,7 +203,7 @@ def run(
             if absfile in absfiles:
                 absfiles.remove(absfile)
     for absfile in absfiles:
-        with open(file=absfile) as stream:
+        with open_arg(file=absfile) as stream:
             lines = stream.readlines()
         lines = go_rstrip(*lines)
         lines = go_indent(*lines, indent=indent)
@@ -209,5 +211,5 @@ def run(
         lines = go_sort(*lines, sort=sort)
         lines = go_vstrip(*lines)
         lines = go_empty(*lines, empty=empty)
-        with open(file=absfile, mode="w") as stream:
+        with open_arg(file=absfile, mode="w") as stream:
             stream.writelines(lines)

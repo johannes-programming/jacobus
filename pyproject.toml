@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "jacobus"
-version = "2.5.1"
+version = "2.6.0"
 description = "This project normalizes whitespace."
 readme = "README.rst"
 keywords = []
@@ -32,11 +32,14 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
     "Typing :: Typed",
 ]
-dependencies = []
+dependencies = [
+    "open-arg<0.2,>=0.1",
+]
 urls.Download = "https://pypi.org/project/jacobus/#files"
 urls.Index = "https://pypi.org/project/jacobus/"
 urls.Source = "https://github.com/johannes-programming/jacobus/"
 urls.Website = "https://jacobus.johannes-programming.online/"
+scripts.filelisting = "filelisting:main"
 
 [tool.ruff]
 line-length = 79
