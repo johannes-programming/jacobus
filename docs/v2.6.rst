@@ -98,6 +98,10 @@ Testing
 This project may be tested through its ``unittest`` scripts inside of its ``tests/`` directory.
 They in turn can be run by ``run_tests.py``.
 
+.. container:: versionchanged
+
+    **Changed in version 2.6:** ``run_tests.py`` now has a ``main`` function that returns an ``int``.
+
 License
 -------
 
